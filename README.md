@@ -128,4 +128,4 @@ The attack analysis revealed several techniques employed by the attacker, each m
 
 | Tactics | Techniques | Procedure |
 | --- | --- | --- |
-
+| Reconnaissance | T1595.002: Active Scanning: Vulnerability Scanning | SVR threat actors search for exploits that are publicly accessible |
