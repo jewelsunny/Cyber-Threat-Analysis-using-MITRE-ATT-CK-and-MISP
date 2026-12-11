@@ -158,7 +158,7 @@ Analyzing the APT29 (Advanced Persistent Threat 29) password spraying attack in 
 ## 5. Result and Findings
 This result and findings section focuses on the methodologies used by APT29 in a password spraying attack targeting Microsoft services, leveraging the MITRE ATT&CK framework and MISP (Malware Information Sharing Platform).
 #### 5.1 Tactics, Techniques, and Procedures (TTPs) in ATT&CK Framework
-- **Reconnaissance**
+- **Reconnaissance** </br>
 **Technique**: T1595.002 - Active Scanning: Vulnerability Scanning
 **Procedure**: SVR (APT29) threat actors engage in active scanning by targeting IP ranges and domains linked to the victim. Using tools like Nmap and Nessus, they identify live hosts, open ports, and service vulnerabilities. The process includes meticulous analysis to prioritize exploitable weaknesses. To evade detection, they employ operational security measures such as anonymizing services. This reconnaissance phase enables APT29 to pinpoint vulnerabilities, laying the groundwork for subsequent attack stages.
 
