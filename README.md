@@ -75,3 +75,57 @@ In the Data Gathering and Preprocessing phase, we collect and analyze various el
 - 111.90.151.120
 - 13.57.184.217
 - 13.59.205.66
+
+#### 4.2.2 Midnight Blizzard Associated Domains:
+- avsvmcloud.com
+- literaturaelsalvador.com
+- signitivelogics.com
+- totalmassasje.no
+- 2bdo5s70oc51vu3de3bvrq60eiw.appsync-api.eu-west-1.avsvmcloud.com
+- 2e7hv525mpn9uiljt3ev.appsync-api.eu-west-1.avsvmcloud.com
+- 7sbvaemscs0mc925tb99.appsync-api.us-west-2.avsvmcloud.com
+- 8cngei63kcpgho7kern0le2ve2sn0te2.appsync-api.eu-west-1.avsvmcloud.com
+- 8tvp0990935eitt5hjvcbmv.appsync-api.eu-west-1.avsvmcloud.com
+- act4fk13agv8olsou30e2st.appsync-api.eu-west-1.avsvmcloud.com
+- appsync-api.us-east-1.avsvmcloud.com
+- athe4f602s6ce101uj21.appsync-api.eu-west-1.avsvmcloud.com
+- gq1h856599gqh538acqn.appsync-api.us-west-2.avsvmcloud.com
+- hvpgv9psvq02ffo77et.appsync-api.us-east-2.avsvmcloud.com
+- ihvpgv9psvq02ffo77et.appsync-api.us-east-2.avsvmcloud.com
+- jbq3rh7rjdghmmcxco0ge2sd.appsync-api.eu-west-1.avsvmcloud.com
+- k5kcubuassl3alrf7gm3.appsync-api.eu-west-1.avsvmcloud.com
+- ld3iu5dr2341o83hhr5p.appsync-api.eu-west-1.avsvmcloud.com
+- mhdosoksaccf9sni9icp.appsync-api.eu-west-1.avsvmcloud.com
+
+#### 4.2.3 Midnight Blizzard Associated File Hashes (SHA256):
+- 019085a76ba7126fff22770d71bd901c325fc68ac55aa743327984e89f4b0134
+- 0f5d7e6dfdd62c83eb096ba193b5ae394001bac036745495674156ead6557589
+- 1817a5bf9c01035bcf8a975c9f1d94b0ce7f6a200339485d8f93859f8f6d730c
+- 1cffaf3be725d1514c87c328ca578d5df1a86ea3b488e9586f9db89d992da5c4
+- 32519b85c0b422e4656de6e6c41878e95fd95026267daab4215ee59c107d6c77
+- 381a3c6c7e119f58dfde6f03a9890353a20badfa1bfa7c38ede62c6b0692103c
+
+#### 4.2.4 Midnight Blizzard Associated File Hashes (SHA1):
+- 1acf3108bf1e376c8848fbb25dc87424f2c2a39c
+- 1fb12e923bdb71a1f34e98576b780ab2840ba22e
+- 2f1a5a7411d015d01aaee4535835400191645023
+- 395da6d4f3c890295f7584132ea73d759bd9d094
+- 72e5fc82b932c5395d06fd2a655a280cf10ac9aa
+- 75af292f34789a1c782ea36c7127bf6106f595e8
+- 76640508b1e7759e548771a5359eaed353bf1eec
+- 9858d5cb2a6614be3c48e33911bf9f7978b441bf
+
+#### 4.2.5 Midnight Blizzard Associated File Hashes (MD5):
+- 1c3b8ae594cb4ce24c2680b47cebf808
+- 2c4a910a1299cdae2a4e55988a2f102e
+- 56ceb6d0011d87b6e4d7023d7ef85676
+- 731d724e8859ef063c03a8b1ab7f81ec
+- 846e27a652a5e1bfbd0ddd38a16dc865
+- 9466c865f7498a35e4e1a8f48ef1dffd
+
+#### 4.3 Mapping to ATT&CK Framework
+The attack analysis revealed several techniques employed by the attacker, each mapped to relevant tactics and sub-tactics in the MITRE ATT&CK framework. Table 1 has been created per the MITRE ATT&CK framework. Fig 1 shows mapping to the framework, which serves as a globally accessible repository of adversary tactics and techniques derived from real-world observations. The SVR represents Russia's civilian foreign intelligence agency.
+
+| Tactics | Techniques | Procedure |
+| --- | --- | --- |
+
