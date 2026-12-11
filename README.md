@@ -155,7 +155,7 @@ Analyzing the APT29 (Advanced Persistent Threat 29) password spraying attack in 
 
 **Sharing and Collaboration**: Its ability to facilitate information sharing and collaboration among cybersecurity professionals is one of its key features. The findings can be shared with other MISP organizations and communities, enabling a collective response.
 
-## 5. Result and Findings
+## 5. RESULT AND FINDINGS
 This result and findings section focuses on the methodologies used by APT29 in a password spraying attack targeting Microsoft services, leveraging the MITRE ATT&CK framework and MISP (Malware Information Sharing Platform).
 #### 5.1 Tactics, Techniques, and Procedures (TTPs) in ATT&CK Framework
 - **Reconnaissance** </br>
