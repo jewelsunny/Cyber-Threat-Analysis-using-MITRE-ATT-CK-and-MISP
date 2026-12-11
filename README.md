@@ -162,15 +162,15 @@ This result and findings section focuses on the methodologies used by APT29 in a
 **Technique**: T1595.002 - Active Scanning: Vulnerability Scanning
 **Procedure**: SVR (APT29) threat actors engage in active scanning by targeting IP ranges and domains linked to the victim. Using tools like Nmap and Nessus, they identify live hosts, open ports, and service vulnerabilities. The process includes meticulous analysis to prioritize exploitable weaknesses. To evade detection, they employ operational security measures such as anonymizing services. This reconnaissance phase enables APT29 to pinpoint vulnerabilities, laying the groundwork for subsequent attack stages.
 
-- **Initial Access**
+- **Initial Access** </br>
 **Technique**: T1078.004 - Valid Accounts: Cloud Accounts
 **Procedure**: APT29 utilizes stolen login credentials to access cloud service accounts. They acquire these credentials through phishing attacks, dumps, and brute-force attacks. Targeting active and inactive user accounts maximizes access points within the cloud environment, allowing them to infiltrate and move laterally across the target’s network.
 
-- **Persistence**
+- **Persistence** </br>
 **Technique**: T1098.005 - Account Manipulation: Device Registration
 **Procedure**: After gaining access to an account, APT29 registers their device within the cloud tenant's environment. This ensures continued access even if the account's credentials are changed or revoked. Device registration often includes associating the device with the account's authentication mechanisms, such as multi-factor authentication (MFA), making it difficult for administrators to detect and remove the unauthorized device.
 
-- **Credential Access**
+- **Credential Access** </br>
 **Technique**: T1110 - Brute Force: Password Spraying
 **Procedure**: APT29 employs password spraying techniques, attempting a few commonly used passwords across multiple accounts. This method reduces the likelihood of triggering detection mechanisms associated with traditional brute force attacks, such as account lockouts or suspicious login attempts.
 
@@ -180,7 +180,7 @@ This result and findings section focuses on the methodologies used by APT29 in a
 **Technique**: T1621 - Multi-Factor Authentication Request Generation
 **Procedure**: APT29 inundates the victim's device with multiple multi-factor authentication (MFA) requests. By persistently sending requests until the victim unintentionally approves one, the threat actors gain access to the account. This manipulative approach circumvents MFA safeguards, exploiting human error to achieve unauthorized entry.
 
-- **Command and Control**
+- **Command and Control** </br>
 **Technique**: T1090.002 - Proxy: External Proxy
 **Procedure**: APT29 leverages open proxies targeting those within residential IP ranges to obfuscate their malicious activities. By routing their traffic through these proxies, they obscure their true origin and mimic expected traffic patterns, making it challenging for defenders to identify anomalous IP addresses in access logs. This strategic use of external proxies enhances the stealthiness of their command-and-control infrastructure, evading detection, and complicating attribution efforts.
 
