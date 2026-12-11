@@ -174,11 +174,11 @@ This result and findings section focuses on the methodologies used by APT29 in a
 **Technique**: T1110 - Brute Force: Password Spraying
 **Procedure**: APT29 employs password spraying techniques, attempting a few commonly used passwords across multiple accounts. This method reduces the likelihood of triggering detection mechanisms associated with traditional brute force attacks, such as account lockouts or suspicious login attempts.
 
-**Technique**: T1528 - Steal Application Access Token
-**Procedure**: The threat actors pilfer application access tokens, allowing them to authenticate without necessitating the actual password. By exploiting vulnerabilities or weaknesses in the authentication process, APT29 bypasses multi-factor authentication (MFA) mechanisms, gaining illicit access to targeted accounts.
+ **Technique**: T1528 - Steal Application Access Token
+ **Procedure**: The threat actors pilfer application access tokens, allowing them to authenticate without necessitating the actual password. By exploiting  vulnerabilities or weaknesses in the authentication process, APT29 bypasses multi-factor authentication (MFA) mechanisms, gaining illicit access to targeted accounts.
 
-**Technique**: T1621 - Multi-Factor Authentication Request Generation
-**Procedure**: APT29 inundates the victim's device with multiple multi-factor authentication (MFA) requests. By persistently sending requests until the victim unintentionally approves one, the threat actors gain access to the account. This manipulative approach circumvents MFA safeguards, exploiting human error to achieve unauthorized entry.
+ **Technique**: T1621 - Multi-Factor Authentication Request Generation
+ **Procedure**: APT29 inundates the victim's device with multiple multi-factor authentication (MFA) requests. By persistently sending requests until the victim unintentionally approves one, the threat actors gain access to the account. This manipulative approach circumvents MFA safeguards, exploiting human error to achieve unauthorized entry.
 
 - **Command and Control** </br>
 **Technique**: T1090.002 - Proxy: External Proxy
