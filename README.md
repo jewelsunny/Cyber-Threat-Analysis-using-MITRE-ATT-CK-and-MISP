@@ -131,3 +131,8 @@ The attack analysis revealed several techniques employed by the attacker, each m
 | Reconnaissance | T1595.002: Active Scanning: Vulnerability Scanning | SVR threat actors search for exploits that are publicly accessible |
 |Initial Access | T1078.004: Valid Accounts: Cloud Accounts | The SVR utilizes stolen login credentials to infiltrate cloud service accounts, including active and inactive user accounts |
 | Persistence | T1098.005: Account Manipulation: Device Registration | After gaining access to accounts, the SVR tries to register their device on the cloud tenant |
+| Credential Access | T1110: Brute Force: Password Spraying | The SVR employs password spraying and brute force tactics as an initial method of infecting systems |
+| Credential Access | T1528: Steal Application Access Token | The SVR uses stolen access tokens to log in to accounts without passwords |
+| Credential Access | T1621: Multi-Factor Authentication Request Generation | The SVR repeatedly sends MFA requests to the victim's device until the victim accepts the notification, granting the SVR access to the account |
+| Command and Control | T1090.002: Proxy: External Proxy | The SVR uses open proxies in residential IP ranges to mimic expected IP address pools in access logs |
+| --- | --- | --- |
