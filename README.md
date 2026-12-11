@@ -17,9 +17,61 @@ The attackers' suspected methods paint a chilling picture. They may have gained 
 By thoroughly examining password spraying attacks, we can equip ourselves with the knowledge and tools necessary to fortify our defenses. This report will explore the mechanics of these attacks, the alarming ease with which weak passwords can be compromised, and the tactics attackers employ. Furthermore, we will unveil strategies to create a robust security posture, safeguarding our valuable online presence from the ever-present threat of password spraying.
 
 ## 2. LITERATURE REVIEW
-Password spraying attacks have emerged as a severe threat in the digital age, exploiting weak credentials to infiltrate many user accounts. We can delve into several vital resources to comprehensively understand this malicious tactic. [^1] provides a clear definition of the attack method, differentiating it from brute-force attacks. Unlike brute-force attempts that methodically try every possible password combination against a single account, password spraying utilizes a limited set of commonly used passwords across many accounts. This approach capitalizes on the widespread practice of weak password creation, significantly increasing the attacker's chance of success. The ramifications of successful password spraying are highlighted in [2]. They emphasize the attacker's focus on exploiting reused passwords across various accounts. This underscores the critical role of enforcing solid and unique passwords as a primary defense mechanism.
+Password spraying attacks have emerged as a severe threat in the digital age, exploiting weak credentials to infiltrate many user accounts. We can delve into several vital resources to comprehensively understand this malicious tactic. [1] provides a clear definition of the attack method, differentiating it from brute-force attacks. Unlike brute-force attempts that methodically try every possible password combination against a single account, password spraying utilizes a limited set of commonly used passwords across many accounts. This approach capitalizes on the widespread practice of weak password creation, significantly increasing the attacker's chance of success. The ramifications of successful password spraying are highlighted in [2]. They emphasize the attacker's focus on exploiting reused passwords across various accounts. This underscores the critical role of enforcing solid and unique passwords as a primary defense mechanism.
+
 [3] clarifies the distinction between password spraying and brute-force attacks and explores how attackers might acquire username lists through data breaches or social engineering tactics. Understanding these techniques is crucial for developing targeted defense strategies. For instance, by identifying potential username leaks, organizations can take steps to strengthen account security and prevent attackers from exploiting such vulnerabilities. Furthermore, Kaspersky's analysis explores how password-spraying attacks can be automated using software, allowing attackers to target many accounts efficiently.
+
 While [4] doesn't directly focus on password spraying, it plays a vital role in understanding attacker tactics in general. This comprehensive knowledge base catalogs real-world adversary techniques employed in cyberattacks, including those believed to be used by APT29, a sophisticated Russian group. By incorporating insights from the MITRE ATT&CK framework, security professionals can gain valuable knowledge about the methods used in password spraying attacks, such as leveraging valid accounts or phishing emails to gain initial access and then using password spraying to maintain persistence on the system. This knowledge can then be used to implement appropriate mitigation strategies, such as employing account lockouts after several failed login attempts or enforcing multi-factor authentication for added security.
+
 Furthermore, [8] provides a stark reminder of the consequences of weak password practices. By examining real-world data breach cases, we can witness the prevalence of password spraying and the potential for compromised accounts to be used for further malicious activities. [6] explores the psychology behind password creation and usage. Understanding these factors can be valuable in designing password policies and user education programs. By acknowledging the human tendency to choose weak or reused passwords, organizations can implement strategies that encourage the adoption of strong and unique passwords, significantly reducing the effectiveness of password spraying attacks.
 
 Several resources offer practical guidance on defending against password-spraying attacks. [5] outlines a variety of defense strategies. These include technical controls like rate limiting, password complexity requirements, and user education initiatives to promote vital password hygiene. [7], provides a practical approach to prevention. It emphasizes strong password policies, multi-factor authentication, and security awareness training to educate users about password security best practices. By examining these resources, we gain a comprehensive understanding of password spraying attacks, their potential impact, and the various methods employed by attackers. The literature emphasizes the importance of strong password practices, user education, and a multi-layered defense strategy incorporating technical controls and security awareness training. By adopting these measures, we can significantly reduce the risk of password spraying attacks and safeguard our valuable online presence in the ever-evolving digital landscape.
+
+## 3. METHODOLOGY
+#### Phase 1: Requirement Gathering and Analysis
+This initial phase focuses on understanding the current scenario, including the security posture and existing vulnerabilities. Discussions are held to identify how MISP (Malware Information Sharing Platform) can be effectively utilized to address these vulnerabilities. This phase sets the foundation for the project by outlining the specific requirements and objectives that will guide the subsequent phases.
+
+#### Phase 2: Data Gathering and Preprocessing
+This phase involves the collection of data related to the password spraying attack. The data includes critical elements such as associated IP addresses, domains, and hash files relevant to the attack. Once collected, this data is preprocessed to ensure it is clean, accurate, and ready for further analysis. The preprocessing steps may include filtering, normalization, and data enrichment to facilitate practical analysis.
+
+#### Phase 3: Mapping the Attack using MITRE ATT&CK
+In this phase, the techniques used by the attackers are mapped to the MITRE ATT&CK framework. This framework provides a comprehensive matrix of tactics and techniques threat actors use, allowing for a structured understanding of the attack. By mapping the attack to this framework, specific tactics and sub-tactics employed by the attackers are identified, providing valuable insights into their methods and strategies.
+
+#### Phase 4: Analysis using MISP
+Utilizing MISP, this phase involves a detailed analysis of the gathered data to extract valuable insights into the tactics, techniques, and procedures (TTPs) used by the threat actor. MISP is a powerful tool for sharing and correlating threat information, helping identify patterns and indicators of compromise. This analysis aids in understanding the attack in-depth and formulating effective defensive measures.
+
+#### Phase 5: Conclusion and Key Contribution
+The final phase involves summarizing the findings and drawing conclusions from the analysis. This includes a comprehensive understanding of the password spraying attack, its impact, and the effectiveness of the methods used to dissect it. Key contributions based on the study are highlighted, such as new insights, strategies for mitigation, and recommendations for future research or improvements in security practices. This phase ensures that the project’s outcomes are communicated and can be leveraged to enhance cybersecurity measures.
+
+## 4. REQUIREMENT GATHERING AND ANALYSIS
+#### 4.1 Understanding the existing scenario
+Password spraying attacks are a typical method threat actors employ to gain unauthorized access to systems and networks. In this analysis, we examine a recent incident of a password spraying attack disclosed by Microsoft in January 2024 and dissect it using the MITRE ATT&CK framework and MISP (Malware Information Sharing Platform).
+
+Microsoft disclosed a concerning security breach involving APT 29, also known as Cozy Bear or Midnight Blizzard (as Microsoft calls them). A Russian sophisticated group used a simple trick called a “Password Spraying Attack” to gain access to a corporate Microsoft cloud tenant. They infiltrated executive and cybersecurity email accounts with compromised credentials and stayed hidden for two months.
+
+Password spraying is a variant of brute force attacks. Traditionally, brute force attacks are carried out by guessing passwords repeatedly in very short periods to gain unauthorized access to an account. It is common for organizations to use countermeasures, such as locking out the user after three to five attempts. During a Password Spraying attack, the attacker tries the same password in multiple accounts before trying another to circumvent common countermeasures (e.g., account locking) [9]. The attacker typically relies on readily available tools and techniques to automate the process, often exploiting weak or default credentials.
+
+#### 4.2 Data Gathering and Preprocessing
+In the Data Gathering and Preprocessing phase, we collect and analyze various elements of the password spraying attack, including associated IP addresses, domains, and hash files mentioned below. Gathering IP addresses helps trace the origin and patterns of the attack, revealing potential threat actor locations and suspicious behaviors. Associated domains provide insights into the attackers' infrastructure, such as command and control servers or phishing sites, allowing us to identify links between attack campaigns and uncover organized threat groups. Hash files, which uniquely identify malware or tools used in the attack, are cross-referenced with known malware databases to identify recognized malicious software and understand the attackers' tools and techniques. By preprocessing and normalizing this data, we ensure its accuracy and relevance, creating a robust foundation for subsequent analysis and mapping to the MITRE ATT&CK framework.
+
+#### 4.2.1 Midnight Blizzard Associated IP Addresses:
+- 193.36.119.162
+- 91.132.139.195
+- 141.255.164.11
+- 193.36.116.119
+- 185.99.133.226
+- 5.252.177.21
+- 111.90.150.140
+- 23.106.123.15
+- 111.90.147.248
+- 141.255.164.40
+- 91.234.254.144
+- 31.42.177.78
+- 141.255.164.36
+- 193.239.84.199
+- 193.36.119.184
+- 185.66.91.180
+- 107.152.35.77
+- 111.90.151.120
+- 13.57.184.217
+- 13.59.205.66
