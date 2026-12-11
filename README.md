@@ -156,3 +156,97 @@ Analyzing the APT29 (Advanced Persistent Threat 29) password spraying attack in 
 **Sharing and Collaboration**: Its ability to facilitate information sharing and collaboration among cybersecurity professionals is one of its key features. The findings can be shared with other MISP organizations and communities, enabling a collective response.
 
 ## 5. Result and Findings
+This result and findings section focuses on the methodologies used by APT29 in a password spraying attack targeting Microsoft services, leveraging the MITRE ATT&CK framework and MISP (Malware Information Sharing Platform).
+#### 5.1 Tactics, Techniques, and Procedures (TTPs) in ATT&CK Framework
+- **Reconnaissance**
+**Technique**: T1595.002 - Active Scanning: Vulnerability Scanning
+**Procedure**: SVR (APT29) threat actors engage in active scanning by targeting IP ranges and domains linked to the victim. Using tools like Nmap and Nessus, they identify live hosts, open ports, and service vulnerabilities. The process includes meticulous analysis to prioritize exploitable weaknesses. To evade detection, they employ operational security measures such as anonymizing services. This reconnaissance phase enables APT29 to pinpoint vulnerabilities, laying the groundwork for subsequent attack stages.
+
+- **Initial Access**
+**Technique**: T1078.004 - Valid Accounts: Cloud Accounts
+**Procedure**: APT29 utilizes stolen login credentials to access cloud service accounts. They acquire these credentials through phishing attacks, dumps, and brute-force attacks. Targeting active and inactive user accounts maximizes access points within the cloud environment, allowing them to infiltrate and move laterally across the target’s network.
+
+- **Persistence**
+**Technique**: T1098.005 - Account Manipulation: Device Registration
+**Procedure**: After gaining access to an account, APT29 registers their device within the cloud tenant's environment. This ensures continued access even if the account's credentials are changed or revoked. Device registration often includes associating the device with the account's authentication mechanisms, such as multi-factor authentication (MFA), making it difficult for administrators to detect and remove the unauthorized device.
+
+- **Credential Access**
+**Technique**: T1110 - Brute Force: Password Spraying
+**Procedure**: APT29 employs password spraying techniques, attempting a few commonly used passwords across multiple accounts. This method reduces the likelihood of triggering detection mechanisms associated with traditional brute force attacks, such as account lockouts or suspicious login attempts.
+
+**Technique**: T1528 - Steal Application Access Token
+**Procedure**: The threat actors pilfer application access tokens, allowing them to authenticate without necessitating the actual password. By exploiting vulnerabilities or weaknesses in the authentication process, APT29 bypasses multi-factor authentication (MFA) mechanisms, gaining illicit access to targeted accounts.
+
+**Technique**: T1621 - Multi-Factor Authentication Request Generation
+**Procedure**: APT29 inundates the victim's device with multiple multi-factor authentication (MFA) requests. By persistently sending requests until the victim unintentionally approves one, the threat actors gain access to the account. This manipulative approach circumvents MFA safeguards, exploiting human error to achieve unauthorized entry.
+
+- **Command and Control**
+**Technique**: T1090.002 - Proxy: External Proxy
+**Procedure**: APT29 leverages open proxies targeting those within residential IP ranges to obfuscate their malicious activities. By routing their traffic through these proxies, they obscure their true origin and mimic expected traffic patterns, making it challenging for defenders to identify anomalous IP addresses in access logs. This strategic use of external proxies enhances the stealthiness of their command-and-control infrastructure, evading detection, and complicating attribution efforts.
+
+#### 5.2 Analysis of Threat Intelligence Data using MISP and Identification of IoCs and IoBs
+The threat intelligence data gathered from MISP provided valuable insights into the tactics, techniques, and procedures (TTPs) employed by the threat actor, as shown in Fig 2. In the [10], they provide excellent hunting queries for APT29 (Midnight Blizzard). By analyzing this data, several Indicators of Compromise (IoCs) and Indicators of Behavior (IoBs) were identified:
+
+#### 5.2.1 Indicators of Compromise (IoCs)
+- **Malicious IP addresses**: IP addresses associated with the attacker's command and control (C2) servers.
+- **Malware Hashes**: Hash values like MD5, SHA1, SHA256 of known malware variants used in the attack.
+- **Suspicious Domains**: Domains indicate malicious activities or connections related to the attack.
+
+<img width="738" height="778" alt="misp" src="https://github.com/user-attachments/assets/f5691dba-1dd1-4c85-a0f6-2d7b2ea290dc" />
+
+#### 5.2.2 Indicators of Behaviour (IoBs)
+- **Repeated Failed Login Attempts**: A high volume of failed login attempts from multiple accounts within a short time frame indicates potential password spraying activity.
+- **Unusual Access Patterns**: Detection of abnormal access patterns, such as login attempts from unusual geographic locations or at unusual times, suggests unauthorized access attempts.
+
+#### 5.2.3 Correlation Graph
+A MISP correlation is a way to find relationships between attributes and indicators of a malware campaign or attack. By detecting clusters of similar events and pivoting between them, correlation helps analysts make sense of the data. In MISP, correlation represents that an event has the same value in multiple places. Fig 3 shows the Correlation graph of Password Spraying Attack using MISP. No similar domain or IP address is available to connect to show in our correlation graph.
+
+<img width="928" height="638" alt="graph" src="https://github.com/user-attachments/assets/7fef18d0-1bba-4056-8b00-a95afe7596fb" />
+
+The collected indicators are analyzed using MISP’s correlation capabilities to find connections between different attack elements. For instance, check if the exact domains or IPs have been used in other campaigns attributed to APT29 or other threat actors. 
+
+## 6. RECOMMENDATIONS AND CONCLUSION
+Analyzing Threat Intelligence data using MISP provides valuable insights into APT29 – Password Spraying Attack’s tactics, techniques, and procedures, aiding cybersecurity practitioners in enhancing threat detection and response capabilities. By leveraging the collective intelligence shared through platforms like MISP, organizations can better defend against APT29’s advanced cyber espionage operations and safeguard sensitive information and critical assets from compromise.
+
+Utilizing IoCs and IoBs can enhance detection capabilities and implement proactive measures to defend against similar threats. Keeping digital assets secure and mitigating cyber-attacks impact requires continuous collaboration, sharing of information, and adhering to best practices.
+
+Based on the findings of the analysis, the following recommendations are proposed to mitigate the threat of APT29 – Password Spraying attack:
+
+- a. Enforce strong password policies and implement multi-factor authentication (MFA) to mitigate the risk of password spraying attacks.
+- b. Monitor and audit cloud service accounts for suspicious activity, such as unauthorized device registrations and unusual login attempts.
+- c. Use threat intelligence feeds and platforms like MISP to stay updated on emerging threats and adversary tactics.
+- d. Regularly update security controls and antivirus signatures to detect and mitigate known APT29 IOCs.
+- e. Conduct regular security awareness training for employees to educate them about the risks of password reuse and the importance of using strong, unique passwords for their accounts to prevent credential-based attacks.
+- f. Foster collaboration and information sharing within the cybersecurity community through platforms like MISP to collectively defend against APT29 and other advanced threat actors.
+- g. Continuously monitor network traffic and endpoint activities for suspicious behavior indicative of APT29’s presence, leveraging threat-hunting techniques and advanced analytics tools.
+
+#### 6.1 Summary of Project Outcomes and Key Contributions:
+The project aimed to analyze the Midnight Blizzard password spraying attack, as disclosed by Microsoft, utilizing the Malware Information Sharing Platform (MISP). The analysis focused on dissecting the attack methodology employed by the SVR threat actor group and identifying key indicators of compromise (IOCs) to enhance cybersecurity defenses.
+
+Key Contributions:
+- In-Depth Analysis: The project conducted a comprehensive analysis of the Midnight Blizzard attack, delving into various stages such as reconnaissance, initial access, persistence, credential access, and command and control.
+- Utilization of MISP: Leveraging the capabilities of MISP, the project enriched and standardized threat intelligence data, ensuring consistency and compatibility for analysis.
+- Identification of TTPs: Various Tactics, Techniques, and Procedures (TTPs) employed by the SVR group in the Midnight Blizzard attack were identified and categorized, providing valuable insights into attacker methodologies.
+- Mitigation Strategies: Based on the analysis findings, targeted mitigation strategies and best practices were formulated to fortify defenses against similar attacks, empowering organizations to defend against cyber threats proactively.
+- Collaboration and Information Sharing: The project emphasized the importance of collaboration and information sharing within the cybersecurity community, highlighting platforms like MISP as valuable resources for staying abreast of emerging threats and adversary tactics.
+
+## REFERENCE
+[1] OWASP Foundation, "Password Spraying Attack”, [Online]. Available: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html, Accessed on Apr 25, 2024.
+
+[2] Login Radius, "What is Password Spraying and How to Prevent It?", [Online]. Available: https://auth0.com/blog/what-is-password-spraying-how-to-stop-password-spraying-attacks/, Accessed on Apr 25, 2024.
+
+[3] Kaspersky, "Password Spraying Attacks", [Online]. Available:   https://www.kaspersky.com/resource-center/definitions/what-is-password-spraying, Accessed on Apr 24, 2024.
+
+[4] "MITRE ATT&CK Framework", [Online]. Available: https://attack.mitre.org/, Accessed on Apr 15, 2024.
+
+[5] National Institute of Standards and Technology (NIST), "Defending Against Password Spraying Attacks", [Online]. Available: https://pages.nist.gov/800-63-3/sp800-63b.html, Accessed on Apr 27, 2024.
+
+[6] CSO Online,"How to Stop Password Spraying Attacks: A Comprehensive Guide", [Online].  Available: https://www.cayosoft.com/dont-get-hosed-password-spray-attacks/, Accessed on Apr 27, 2024.
+
+[7] Microsoft, "The Psychology of Passwords", [Online]. Available: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/password-must-meet-complexity-requirements, Accessed on Apr 27, 2024.
+
+[8] Verizon, "Data Breach Investigations Report", [Online]. Available:  https://www.verizon.com/business/resources/reports/dbir/, Accessed on Apr 28,2024
+
+[9] Coalfire, “Password Spraying – What to do How to avoid it”, [Online]. Available: https://coalfire.com/the-coalfire-blog/password-spraying-what-to-do-and-how-to-avoid-it, Accessed on: Apr. 28, 2024
+
+[10] Quorum Cyber, “Midnight Blizzard Threat Actor Profile”, [Online]. Available: https://www.quorumcyber.com/threat-actors/midnight-blizzard-threat-actor-profile/, Accessed on Apr. 17, 2024
