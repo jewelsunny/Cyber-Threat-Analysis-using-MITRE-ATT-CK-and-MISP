@@ -129,3 +129,5 @@ The attack analysis revealed several techniques employed by the attacker, each m
 | Tactics | Techniques | Procedure |
 | --- | --- | --- |
 | Reconnaissance | T1595.002: Active Scanning: Vulnerability Scanning | SVR threat actors search for exploits that are publicly accessible |
+|Initial Access | T1078.004: Valid Accounts: Cloud Accounts | The SVR utilizes stolen login credentials to infiltrate cloud service accounts, including active and inactive user accounts |
+| Persistence | T1098.005: Account Manipulation: Device Registration | After gaining access to accounts, the SVR tries to register their device on the cloud tenant |
