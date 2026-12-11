@@ -135,4 +135,24 @@ The attack analysis revealed several techniques employed by the attacker, each m
 | Credential Access | T1528: Steal Application Access Token | The SVR uses stolen access tokens to log in to accounts without passwords |
 | Credential Access | T1621: Multi-Factor Authentication Request Generation | The SVR repeatedly sends MFA requests to the victim's device until the victim accepts the notification, granting the SVR access to the account |
 | Command and Control | T1090.002: Proxy: External Proxy | The SVR uses open proxies in residential IP ranges to mimic expected IP address pools in access logs |
-| --- | --- | --- |
+
+<img width="2047" height="1581" alt="framework" src="https://github.com/user-attachments/assets/511f6723-5092-410f-a357-d6fee54b94bd" />
+
+By mapping the attack techniques to the MITRE ATT&CK framework, we gain a structured understanding of the attacker's tactics and their corresponding sub-tactics. This mapping facilitates threat analysis, detection, and response by aligning observed behaviors with known attack patterns.
+
+#### 4.4 Analysing the Threat using MISP
+Analyzing the APT29 (Advanced Persistent Threat 29) password spraying attack in Microsoft using MISP (Malware Information Sharing Platform) involves several steps and methodologies:
+
+**Data Collection**: As mentioned above, the initial step involves collecting relevant data associated with the attack. This includes hash files (MD5, SHA1, SHA256) of malicious files or artifacts, domain names possibly used in the attack, and source IP addresses involved.
+
+**Threat Intelligence Integration**: MISP is a platform for sharing threat intelligence between cybersecurity professionals and organizations. Once data is collected, it can be incorporated into MISP to fulfill its potential in analytics and operations.
+
+**Correlation and Analysis**: Within MISP, the collected data is correlated and analyzed to identify patterns, similarities, and connections between different attack elements. This involves looking for commonalities in the hash files, identifying any relationships between the source IP addresses and the targeted domains, and determining the scope and scale of the attack.
+
+**Indicator Enrichment**: MISP can update indicators using contextual information from various sources, including threat feeds, vulnerability databases, and other threat intelligence systems. It helps in understanding the attack and its implications in depth.
+
+**TTP (Tactics, Techniques, and Procedures) Mapping**: To analyze the APT29 password spraying attack, it is necessary to map observed behavior and signals to known TTPs associated with this group of threats. Defenders can anticipate their next moves and reinforce their defenses by understanding their structure, mechanisms, and techniques.
+
+**Sharing and Collaboration**: Its ability to facilitate information sharing and collaboration among cybersecurity professionals is one of its key features. The findings can be shared with other MISP organizations and communities, enabling a collective response.
+
+## 5. Result and Findings
